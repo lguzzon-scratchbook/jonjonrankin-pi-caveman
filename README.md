@@ -80,9 +80,21 @@ When active, a status bar displays caveman level and an animated campfire flicke
 | **文言文 Ultra**           | Extreme classical compression.                                                                                             | "新參照→重繪。useMemo Wrap。"                                                      |
 | **Micro** _(experimental)_ | Minimal prompt that reduces size of caveman prompt itself. Drops filler, pleasantries, hedging, keeps technical substance. | "Bug in auth middleware. Token expiry check use `<` not `<=`. Fix:"                |
 
+## Development
+
+Uses [bun](https://bun.sh) for package management and [oxlint](https://oxc-project.github.io/oxlint) + [oxfmt](https://github.com/oxc-project/oxfmt) for fast linting/formatting.
+
+\`\`\`bash
+bun install           # Install dependencies
+bun run format        # Format with oxfmt
+bun run format:check  # Check formatting
+bun run lint          # Lint with oxlint
+bun run check         # Run both format:check + lint
+\`\`\`
+
 ## How It Works
 
-The extension hooks `before_agent_start` to append caveman communication rules to the system prompt at the selected intensity. Within a session, the active level is stored as a custom session entry and restored on resume. Across sessions, persistent config (`~/.pi/agent/caveman.json`) provides the default level and status bar preference. Auto-clarity rules tell the model to drop caveman mode for security warnings or irreversible actions.
+The extension hooks \`before_agent_start\` to append caveman communication rules to the system prompt at the selected intensity. Within a session, the active level is stored as a custom session entry and restored on resume. Across sessions, persistent config (\`~/.pi/agent/caveman.json\`) provides the default level and status bar preference. Auto-clarity rules tell the model to drop caveman mode for security warnings or irreversible actions.
 
 ## Credits
 
